@@ -68,7 +68,7 @@ Checked against the code on Nov 3, 2026. "Not verified" means I believe it but d
 
 - An hourly budget on model calls (`MUSE_CALLS_PER_HOUR`, default 150, per server instance) so loops and repeated clicks cannot drain the credits.
 - On Vercel, a missing Supabase variable returns a clear 503 instead of silently showing the in-memory sample lab.
-- A shared judge login (`JUDGE_EMAIL`) skips the authenticator code. Create that Supabase user before setting the variable, and turn on Confirm email, or a stranger could claim the address through open sign-up. The judge account cannot invite real email addresses or delete projects.
+- A shared judge login (`JUDGE_EMAIL`) skips the authenticator code. Create that Supabase user before setting the variable, and turn on Confirm email, or a stranger could claim the address through open sign-up. The judge account is now the read-only demo user behind the front-page button (`DEMO_PASSWORD`): the proxy refuses its writes under `/api` and the Muse smoke route. The old password was public in the README history, so rotate it. A visitor can still submit a check-in to the demo lab with a personal link from a cookie-less client, same as before (item 6).
 
 ## Already in place
 

@@ -4,7 +4,7 @@ import { isJudge } from "./lib/judge";
 
 // Optimistic gate: refreshes the session cookies and sends people to the right screen. Every page and
 // API route still checks the session itself (src/lib/session.ts); this is not the only protection.
-const OPEN = ["/login", "/signup", "/checkin/", "/handoff/", "/api/checkin", "/api/handoff", "/api/files/", "/api/calendar/", "/api/cron/", "/logout"];
+const OPEN = ["/welcome", "/demo/enter", "/login", "/signup", "/checkin/", "/handoff/", "/api/checkin", "/api/handoff", "/api/files/", "/api/calendar/", "/api/cron/", "/logout"];
 const TOKEN_FLOWS = ["/checkin/", "/handoff/", "/api/checkin", "/api/handoff", "/api/files/", "/api/calendar/", "/api/cron/", "/logout"];
 const starts = (path: string, list: string[]) => list.some((p) => (p.endsWith("/") ? path.startsWith(p) : path === p || path.startsWith(`${p}/`)));
 
@@ -38,7 +38,17 @@ export async function proxy(request: NextRequest) {
   // getClaims checks the token signature locally, with no round trip to Supabase on each click
   const { data: claimsData } = await supabase.auth.getClaims();
   const user = claimsData?.claims ? { id: claimsData.claims.sub } : null;
-  if (!user) return starts(path, OPEN) ? response : go(`/login?next=${encodeURIComponent(path)}`);
+  if (!user) {
+    if (path === "/") { // the public front door: same address, no redirect
+      const r = NextResponse.rewrite(new URL(`/welcome${request.nextUrl.search}`, request.url));
+      response.cookies.getAll().forEach((c) => r.cookies.set(c));
+      return r;
+    }
+    return starts(path, OPEN) ? response : go(`/login?next=${encodeURIComponent(path)}`);
+  }
+  // The shared demo user is read-only: no writes and no model calls, for any API route, token flows included.
+  if (isJudge(claimsData?.claims?.email) && path.startsWith("/api/") && (!["GET", "HEAD"].includes(request.method) || path.startsWith("/api/muse")))
+    return NextResponse.json({ error: "The shared demo is read-only. Create a lab to try this." }, { status: 403 });
   if (starts(path, TOKEN_FLOWS)) return response;
 
   if (isJudge(claimsData?.claims?.email)) return path === "/login" || path === "/signup" ? (request.nextUrl.searchParams.has("fresh") ? response : go("/")) : response; // shared judge account: no second factor
