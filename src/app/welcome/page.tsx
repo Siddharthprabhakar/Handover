@@ -23,8 +23,10 @@ export default async function Welcome({ searchParams }: { searchParams: Promise<
 
       <main id="main" className="mx-auto flex w-full max-w-6xl flex-col gap-10 px-5 pb-16">
         <section aria-labelledby="hero" className="max-w-3xl pt-6">
-          <h1 id="hero" className="font-heading text-4xl font-bold leading-tight sm:text-5xl">AI proposes, code enforces: Handover drops every interview quote that is not word for word in the transcript.</h1>
-          <ol className="mt-5 flex list-decimal flex-col gap-1.5 pl-5 text-lg">
+          <h1 id="hero" className="font-heading text-4xl font-bold leading-tight sm:text-5xl">Handover keeps what a research lab knows when students and research assistants leave.</h1>
+          <p className="mt-4 text-lg">Labs run on people who rotate every year or two. Handover turns weekly check-ins, interview recordings and project plans into one project memory the next person can pick up, with an AI that reads and a professor who approves.</p>
+          <h2 className="mt-6 font-heading text-xl font-bold">The idea: AI proposes, code enforces</h2>
+          <ol className="mt-2 flex list-decimal flex-col gap-1.5 pl-5 text-lg">
             <li>The AI reads a research interview and proposes themes with quotes.</li>
             <li>Code checks each quote word for word against the transcript and drops the ones that are not there.</li>
             <li>A person approves what is left. Nothing is shared without that.</li>
