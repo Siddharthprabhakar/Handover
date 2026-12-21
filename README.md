@@ -5,7 +5,7 @@
 Built solo for the Meta Global AI Developer Hackathon (Indie Developer track, theme: Build for Your World), by an HCI student who lives this problem. Everything in this repository was built during the hackathon window.
 
 - **Live demo:** https://handover-dusky.vercel.app/
-- **Judge login (no authenticator code needed):** `judge@handover.demo` / `MetaMuse2026`
+- **Try it without signing up:** open the live demo and press **Open the full demo app**. It signs you in to a read-only lab of made-up people and interviews, no authenticator code.
 - **Demo video:** https://youtu.be/5ULRvvWC-4g
 
 ## The problem
@@ -48,7 +48,7 @@ Every call goes through [`src/lib/muse.ts`](src/lib/muse.ts) on the server, so t
 
 Muse never decides anything that matters. These are plain code, with tests (`npm test`):
 
-- **Quotes must exist.** A blocker or evidence quote is kept only if it appears word for word in what the person said. A theme with no surviving quote is dropped, and the Evidence card shows "N of M quotes verified".
+- **Quotes must exist.** The front page runs a stored sample through the same check, so you can see it without logging in (`src/lib/quote-demo.ts`). A blocker or evidence quote is kept only if it appears word for word in what the person said. A theme with no surviving quote is dropped, and the Evidence card shows "N of M quotes verified".
 - **Counts come from code.** Participants per research question and "x of 12 signed up" are computed from the records, never taken from the model.
 - **Workload limits are rules,** re-checked on the server for every assignment.
 - **A person approves everything Muse suggests:** the digest, the plan, the filing suggestion, the handoff questions.
@@ -72,9 +72,9 @@ npm run dev                       # http://localhost:3000
 
 1. In the Supabase SQL editor run `supabase/schema.sql`, then `schema_v3.sql` through `schema_v11.sql` in order. `verify.sql` checks that every update is in place.
 2. Sign up at `/signup` and add an authenticator app when asked.
-3. The judge account already has the demo lab loaded: made-up people, three projects, check-ins, meetings and interview transcripts. To load it into your own lab, run `fetch("/api/demo", { method: "POST" })` in the browser console while signed in. `supabase/reset_data.sql` clears it again.
+3. The demo account already has the demo lab loaded: made-up people, three projects, check-ins, meetings and interview transcripts. To load it into your own lab, run `fetch("/api/demo", { method: "POST" })` in the browser console while signed in. `supabase/reset_data.sql` clears it again.
 
-Environment variables are listed in [`.env.example`](.env.example). `MODEL_API_KEY` is the Meta key, `MUSE_MODEL=muse-spark-1.3`, `MUSE_MOCK=0` turns live mode on. Set `JUDGE_EMAIL` to let one shared account skip the authenticator code.
+Environment variables are listed in [`.env.example`](.env.example). `MODEL_API_KEY` is the Meta key, `MUSE_MODEL=muse-spark-1.3`, `MUSE_MOCK=0` turns live mode on. Set `JUDGE_EMAIL` (the shared demo user, no authenticator code) and `DEMO_PASSWORD` (its password, used only by the front-page button). That user is read-only: the proxy refuses every non-GET request under `/api` for it, and the Muse smoke route.
 
 ## Honest status
 
