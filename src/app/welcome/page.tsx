@@ -37,6 +37,7 @@ export default async function Welcome({ searchParams }: { searchParams: Promise<
             <a href={VIDEO} className="text-sm font-semibold text-ink underline underline-offset-4">Watch the demo video (YouTube, 3 min)</a>
           </div>
           {unavailable && <p role="alert" className="mt-4 rounded-xl bg-crimson-soft px-3.5 py-2.5 text-sm font-semibold text-crimson">The demo sign-in is not available right now. You can still watch the video or create a lab.</p>}
+          <p className="mt-3 text-sm">Inside the demo: a lab dashboard with the weekly digest, a study with interview evidence and verified quotes, a handoff pack for a student who is leaving, and the workload limits.</p>
           <p className="mt-3 text-sm text-muted">The demo is read-only and uses made-up people and interviews. No real data, no authenticator code.</p>
         </section>
 
